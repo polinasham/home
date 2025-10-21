@@ -16,5 +16,12 @@ public class Main {
             .filter(c -> c.getBrand().equalsIgnoreCase(brand))
             .toArray(Car[]::new);
     }
+	public static Car[] getCarByBrandAndYearOperational(Car[] cars, String brand, int years) {
+        int currentYear = java.time.Year.now().getValue();
+        return java.util.Arrays.stream(cars)
+            .filter(c -> c.getBrand().equalsIgnoreCase(brand) && (currentYear - c.getYear() > years))
+            .toArray(Car[]::new);
+    }
 }
+
 
